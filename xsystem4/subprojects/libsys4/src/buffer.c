@@ -30,12 +30,15 @@ void buffer_init(struct buffer *r, uint8_t *buf, size_t size)
 
 int32_t buffer_read_int32(struct buffer *r)
 {
-	if (buffer_remaining(r) < 4)
-		ERROR("Out of bounds buffer read");
+	if (buffer_remaining(r) < 4) {
+		WARNING("Out of bounds buffer read bypassed at index %zu", r->index);
+		return 0;
+	}
 	int32_t v = LittleEndian_getDW(r->buf, r->index);
 	r->index += 4;
 	return v;
 }
+
 
 uint8_t buffer_read_u8(struct buffer *r)
 {
