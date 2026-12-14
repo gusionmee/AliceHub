@@ -99,7 +99,7 @@ jobs:
           else
             APP_VER="${SHORT_SHA}"
           fi
-          ./gradlew assembleDebug \
+          ./gradlew assembleRelease \
             "-PAPP_VERSION_NAME=${APP_VER}" \
             "${SIGN_PROP}"
           cp app/build/outputs/apk/release/app-release.apk "${APK_OUT}"
